@@ -109,22 +109,22 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col gap-6 bg-stone-50 px-6 py-16 text-stone-800">
+    <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col gap-6 bg-[#FAF3E6] px-6 py-16 text-[#5A3A2A]">
       <header className="text-center">
-        <h1 className="text-3xl font-semibold">آلة القصص</h1>
-        <p className="mt-2 text-stone-500">اكتب فكرة أو قلها بصوتك، وسأكتب لك قصة قصيرة</p>
+        <h1 className="text-3xl font-semibold text-[#2A8FA6]">آلة القصص</h1>
+        <p className="mt-2 text-[#8A6B5A]">اكتب فكرة أو قلها بصوتك، وسأكتب لك قصة قصيرة</p>
       </header>
 
       <section className="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm">
         <label className="flex flex-col gap-2">
-          <span className="text-sm text-stone-600">فكرتك: شخصية أو مكان أو مزاج أو جملة</span>
+          <span className="text-sm text-[#5A3A2A]">فكرتك: شخصية أو مكان أو مزاج أو جملة</span>
           <textarea
             value={spark}
             onChange={(e) => setSpark(e.target.value)}
             rows={3}
             maxLength={300}
             placeholder="مثلاً: سلحفاة تحب القمر"
-            className="rounded-xl border border-stone-200 p-3 focus:border-stone-400 focus:outline-none"
+            className="rounded-xl border border-[#E8D9C4] p-3 focus:border-[#3FB8D0] focus:outline-none"
           />
         </label>
 
@@ -133,22 +133,22 @@ export default function Home() {
             type="button"
             onClick={toggleRecording}
             disabled={listening}
-            className={`rounded-full px-4 py-2 ${recording ? "bg-red-600 text-white" : "bg-stone-100"} disabled:opacity-40`}
+            className={`rounded-full px-4 py-2 ${recording ? "bg-red-600 text-white" : "bg-[#BFE6F0] text-[#5A3A2A]"} disabled:opacity-40`}
           >
             {recording ? "⏹ توقف وأرسل" : listening ? "جاري الاستماع..." : "🎙️ قلها بصوتك"}
           </button>
-          <span className="text-stone-600">اللغة:</span>
+          <span className="text-[#5A3A2A]">اللغة:</span>
           <button
             type="button"
             onClick={() => setLanguage("arabic")}
-            className={`rounded-full px-4 py-1 ${language === "arabic" ? "bg-stone-800 text-white" : "bg-stone-100"}`}
+            className={`rounded-full px-4 py-1 ${language === "arabic" ? "bg-[#A8322D] text-white" : "bg-[#BFE6F0] text-[#5A3A2A]"}`}
           >
             العربية
           </button>
           <button
             type="button"
             onClick={() => setLanguage("english")}
-            className={`rounded-full px-4 py-1 ${language === "english" ? "bg-stone-800 text-white" : "bg-stone-100"}`}
+            className={`rounded-full px-4 py-1 ${language === "english" ? "bg-[#A8322D] text-white" : "bg-[#BFE6F0] text-[#5A3A2A]"}`}
           >
             English
           </button>
@@ -158,7 +158,7 @@ export default function Home() {
           type="button"
           onClick={generate}
           disabled={loading || !spark.trim()}
-          className="rounded-xl bg-stone-800 py-3 text-white disabled:opacity-40"
+          className="rounded-xl bg-[#A8322D] py-3 text-white disabled:opacity-40"
         >
           {loading ? "جاري كتابة القصة..." : "اكتب لي قصة"}
         </button>
@@ -175,7 +175,7 @@ export default function Home() {
             type="button"
             onClick={readAloud}
             disabled={audioLoading}
-            className="self-center rounded-full bg-stone-100 px-5 py-2 text-sm disabled:opacity-40"
+            className="self-center rounded-full bg-[#BFE6F0] text-[#5A3A2A] px-5 py-2 text-sm disabled:opacity-40"
           >
             {audioLoading ? "جاري تجهيز الصوت..." : "🔊 اقرأها لي"}
           </button>
