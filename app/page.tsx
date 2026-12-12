@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 export default function Home() {
   const [spark, setSpark] = useState("");
   const [language, setLanguage] = useState<"arabic" | "english">("arabic");
+  const [theme, setTheme] = useState<"general" | "japan">("general");
   const [story, setStory] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -24,7 +25,7 @@ export default function Home() {
       const res = await fetch("/api/story", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ spark, language }),
+        body: JSON.stringify({ spark, language, theme }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -155,6 +156,23 @@ export default function Home() {
           </button>
         </div>
 
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          <span className="text-[#5A3A2A]">الوضع:</span>
+          <button
+            type="button"
+            onClick={() => setTheme("general")}
+            className={`rounded-full px-4 py-1 ${theme === "general" ? "bg-[#A8322D] text-white" : "bg-[#BFE6F0] text-[#5A3A2A]"}`}
+          >
+            قصة عامة
+          </button>
+          <button
+            type="button"
+            onClick={() => setTheme("japan")}
+            className={`rounded-full px-4 py-1 ${theme === "japan" ? "bg-[#A8322D] text-white" : "bg-[#BFE6F0] text-[#5A3A2A]"}`}
+          >
+            رحلة إلى كوكب اليابان
+          </button>
+        </div>
         <button
           type="button"
           onClick={generate}

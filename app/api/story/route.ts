@@ -9,6 +9,11 @@ Rules:
 - Clear beginning, middle, and a happy ending.
 - Plain prose only: no titles, no lists, no markdown, no questions to the reader.`;
 
+const JAPAN_THEME = `
+Setting: the story takes place on a gentle planet inspired by Japan.
+Include soft details such as pink blossom trees, floating paper lanterns, calm gardens, and friendly light trains.
+Keep the characters kind and the tone cozy.`;
+
 export async function POST(request: Request) {
   // Strip hidden BOM characters that can sneak in when env values are copied.
   const clean = (value: string | undefined) =>
@@ -26,10 +31,12 @@ export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as {
     spark?: unknown;
     language?: unknown;
+    theme?: unknown;
   } | null;
 
   const spark = typeof body?.spark === "string" ? body.spark.trim() : "";
   const language = body?.language === "english" ? "English" : "Arabic";
+  const theme = body?.theme === "japan" ? "japan" : "general";
 
   if (!spark) {
     return NextResponse.json({ error: "اكتب فكرة قبل توليد القصة" }, { status: 400 });
@@ -47,7 +54,7 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       model,
       messages: [
-        { role: "system", content: SYSTEM_PROMPT },
+        { role: "system", content: theme === "japan" ? SYSTEM_PROMPT + JAPAN_THEME : SYSTEM_PROMPT },
         {
           role: "user",
           content: `Write the story in ${language}. The child's spark: ${spark}`,
