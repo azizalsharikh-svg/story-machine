@@ -19,9 +19,6 @@ export default function Home() {
   const [audioLoading, setAudioLoading] = useState(false);
   const [audioUrl, setAudioUrl] = useState("");
   const [recording, setRecording] = useState(false);
-  const [imageQuery, setImageQuery] = useState("");
-  const [images, setImages] = useState<{ title: string; thumbnail: string; creator: string; license: string; source: string }[]>([]);
-  const [imagesLoading, setImagesLoading] = useState(false);
   const [listening, setListening] = useState(false);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
@@ -47,25 +44,6 @@ export default function Home() {
       setError("تعذر الاتصال بالخادم");
     } finally {
       setLoading(false);
-    }
-  }
-
-  async function searchImages() {
-    if (!imageQuery.trim()) return;
-    setImagesLoading(true);
-    setImages([]);
-    try {
-      const res = await fetch(`/api/images?q=${encodeURIComponent(imageQuery.trim())}`);
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error ?? "تعذر البحث عن الصور");
-      } else {
-        setImages(data.images);
-      }
-    } catch {
-      setError("تعذر الاتصال بالخادم");
-    } finally {
-      setImagesLoading(false);
     }
   }
 
@@ -139,7 +117,7 @@ export default function Home() {
     }
   }
 
-  const chip = (active: boolean, color: string) =>
+  const chip = (active: boolean) =>
     `rounded-full px-5 py-2 font-bold shadow-md transition hover:scale-105 ${
       active ? "text-white ring-4 ring-white" : "bg-white text-[#3b2a6b]"
     }`;
@@ -190,20 +168,20 @@ export default function Home() {
 
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-bold">اللغة:</span>
-          <button type="button" onClick={() => setLanguage("arabic")} className={chip(language === "arabic", SUNNY)} style={language === "arabic" ? { background: MINT, color: INK } : undefined}>
+          <button type="button" onClick={() => setLanguage("arabic")} className={chip(language === "arabic")} style={language === "arabic" ? { background: MINT, color: INK } : undefined}>
             العربية 🇸🇦
           </button>
-          <button type="button" onClick={() => setLanguage("english")} className={chip(language === "english", SUNNY)} style={language === "english" ? { background: MINT, color: INK } : undefined}>
+          <button type="button" onClick={() => setLanguage("english")} className={chip(language === "english")} style={language === "english" ? { background: MINT, color: INK } : undefined}>
             English 🇬🇧
           </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-bold">نوع القصة:</span>
-          <button type="button" onClick={() => setTheme("general")} className={chip(theme === "general", SUNNY)} style={theme === "general" ? { background: SUNNY, color: INK } : undefined}>
+          <button type="button" onClick={() => setTheme("general")} className={chip(theme === "general")} style={theme === "general" ? { background: SUNNY, color: INK } : undefined}>
             قصة عامة 📖
           </button>
-          <button type="button" onClick={() => setTheme("japan")} className={chip(theme === "japan", SUNNY)} style={theme === "japan" ? { background: SUNNY, color: INK } : undefined}>
+          <button type="button" onClick={() => setTheme("japan")} className={chip(theme === "japan")} style={theme === "japan" ? { background: SUNNY, color: INK } : undefined}>
             رحلة إلى كوكب اليابان 🚀
           </button>
         </div>
@@ -212,7 +190,7 @@ export default function Home() {
           type="button"
           onClick={generate}
           disabled={loading || !spark.trim()}
-          className="rounded-2xl py-4 text-xl font-extrabold text-white shadow-lg transition hover:scale-[1.02] disabled:opacity-40"
+          className="rounded-2xl py-4 text-xl font-extrabold shadow-lg transition hover:scale-[1.02] disabled:opacity-40"
           style={{ background: `linear-gradient(90deg, ${PINK}, ${SUNNY})`, color: INK }}
         >
           {loading ? "🪄 جاري كتابة القصة..." : "✨ احكِ لي قصة!"}
@@ -230,7 +208,7 @@ export default function Home() {
             type="button"
             onClick={readAloud}
             disabled={audioLoading}
-            className="self-center rounded-full px-6 py-3 font-bold text-white shadow-md disabled:opacity-40"
+            className="self-center rounded-full px-6 py-3 font-bold shadow-md disabled:opacity-40"
             style={{ background: MINT, color: INK }}
           >
             {audioLoading ? "🎧 جاري تجهيز الصوت..." : "🔊 اقرأها لي"}
@@ -238,39 +216,6 @@ export default function Home() {
           {audioUrl && <audio controls autoPlay src={audioUrl} className="w-full" />}
         </section>
       )}
-
-      <section className="flex flex-col gap-4 rounded-3xl bg-white p-6 shadow-xl">
-        <label className="flex flex-col gap-2">
-          <span className="text-lg font-bold">🖼️ صورة تناسب قصتك؟ اكتب كلمة مثل "قطار" أو "lantern"</span>
-          <input
-            value={imageQuery}
-            onChange={(e) => setImageQuery(e.target.value)}
-            placeholder="مثلاً: lantern 🏮"
-            className="rounded-2xl border-4 p-3 text-lg focus:outline-none"
-            style={{ borderColor: MINT }}
-          />
-        </label>
-        <button
-          type="button"
-          onClick={searchImages}
-          disabled={imagesLoading || !imageQuery.trim()}
-          className="rounded-2xl py-3 font-bold text-white shadow-md disabled:opacity-40"
-          style={{ background: SKY }}
-        >
-          {imagesLoading ? "🔎 جاري البحث..." : "🔎 ابحث عن صور"}
-        </button>
-        {images.length > 0 && (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {images.map((img, i) => (
-              <a key={i} href={img.source} target="_blank" rel="noreferrer" className="flex flex-col gap-1 text-xs font-semibold">
-                <img src={img.thumbnail} alt={img.title} className="h-28 w-full rounded-2xl object-cover shadow" />
-                <span className="truncate">{img.title}</span>
-                <span className="opacity-70">{img.creator} · {img.license.toUpperCase()}</span>
-              </a>
-            ))}
-          </div>
-        )}
-      </section>
     </main>
   );
 }
