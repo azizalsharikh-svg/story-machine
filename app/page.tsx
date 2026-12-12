@@ -132,26 +132,26 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col gap-6 bg-[#1a3018] px-6 py-16 text-[#f3f5ee]">
+    <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col gap-6 bg-[#0f0f10] px-6 py-16 text-[#fff1cf]">
         <div className="flex justify-center gap-3 text-3xl">
           <span className="drift">🏮</span>
           <span className="drift" style={{ animationDelay: "0.6s" }}>⭐</span>
           <span className="drift" style={{ animationDelay: "1.2s" }}>🚄</span>
         </div>      <header className="text-center">
-        <h1 className="text-3xl font-semibold text-[#c3f26e]">آلة القصص</h1>
-        <p className="mt-2 text-[#6f8f6a]">اكتب فكرة أو قلها بصوتك، وسأكتب لك قصة قصيرة</p>
+        <h1 className="text-3xl font-semibold text-[#ffd229]">آلة القصص</h1>
+        <p className="mt-2 text-[#ffc5ac]">اكتب فكرة أو قلها بصوتك، وسأكتب لك قصة قصيرة</p>
       </header>
 
-      <section className="flex flex-col gap-4 rounded-2xl bg-[#263e22] p-6 shadow-sm">
+      <section className="flex flex-col gap-4 rounded-2xl bg-[#171719] p-6 shadow-sm">
         <label className="flex flex-col gap-2">
-          <span className="text-sm text-[#f3f5ee]">فكرتك: شخصية أو مكان أو مزاج أو جملة</span>
+          <span className="text-sm text-[#fff1cf]">فكرتك: شخصية أو مكان أو مزاج أو جملة</span>
           <textarea
             value={spark}
             onChange={(e) => setSpark(e.target.value)}
             rows={3}
             maxLength={300}
             placeholder="مثلاً: سلحفاة تحب القمر"
-            className="rounded-xl border border-[#34502e] p-3 focus:border-[#c3f26e] focus:outline-none"
+            className="rounded-xl border border-[#3a3a40] p-3 focus:border-[#ffd229] focus:outline-none"
           />
         </label>
 
@@ -160,40 +160,40 @@ export default function Home() {
             type="button"
             onClick={toggleRecording}
             disabled={listening}
-            className={`rounded-full px-4 py-2 ${recording ? "bg-red-600 text-white" : "bg-[#34502e] text-[#f3f5ee]"} disabled:opacity-40`}
+            className={`rounded-full px-4 py-2 ${recording ? "bg-red-600 text-white" : "bg-[#29292d] text-[#fff1cf]"} disabled:opacity-40`}
           >
             {recording ? "⏹ توقف وأرسل" : listening ? "جاري الاستماع..." : "🎙️ قلها بصوتك"}
           </button>
-          <span className="text-[#f3f5ee]">اللغة:</span>
+          <span className="text-[#fff1cf]">اللغة:</span>
           <button
             type="button"
             onClick={() => setLanguage("arabic")}
-            className={`rounded-full px-4 py-1 ${language === "arabic" ? "bg-[#c3f26e] text-[#1a3018]" : "bg-[#34502e] text-[#f3f5ee]"}`}
+            className={`rounded-full px-4 py-1 ${language === "arabic" ? "bg-[#ff5a18] text-[#0f0f10]" : "bg-[#29292d] text-[#fff1cf]"}`}
           >
             العربية
           </button>
           <button
             type="button"
             onClick={() => setLanguage("english")}
-            className={`rounded-full px-4 py-1 ${language === "english" ? "bg-[#c3f26e] text-[#1a3018]" : "bg-[#34502e] text-[#f3f5ee]"}`}
+            className={`rounded-full px-4 py-1 ${language === "english" ? "bg-[#ff5a18] text-[#0f0f10]" : "bg-[#29292d] text-[#fff1cf]"}`}
           >
             English
           </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-sm">
-          <span className="text-[#f3f5ee]">الوضع:</span>
+          <span className="text-[#fff1cf]">الوضع:</span>
           <button
             type="button"
             onClick={() => setTheme("general")}
-            className={`rounded-full px-4 py-1 ${theme === "general" ? "bg-[#c3f26e] text-[#1a3018]" : "bg-[#34502e] text-[#f3f5ee]"}`}
+            className={`rounded-full px-4 py-1 ${theme === "general" ? "bg-[#ff5a18] text-[#0f0f10]" : "bg-[#29292d] text-[#fff1cf]"}`}
           >
             قصة عامة
           </button>
           <button
             type="button"
             onClick={() => setTheme("japan")}
-            className={`rounded-full px-4 py-1 ${theme === "japan" ? "bg-[#c3f26e] text-[#1a3018]" : "bg-[#34502e] text-[#f3f5ee]"}`}
+            className={`rounded-full px-4 py-1 ${theme === "japan" ? "bg-[#ff5a18] text-[#0f0f10]" : "bg-[#29292d] text-[#fff1cf]"}`}
           >
             رحلة إلى كوكب اليابان
           </button>
@@ -202,7 +202,7 @@ export default function Home() {
           type="button"
           onClick={generate}
           disabled={loading || !spark.trim()}
-          className="rounded-xl bg-[#c3f26e] py-3 text-[#1a3018] disabled:opacity-40"
+          className="rounded-xl bg-[#ff5a18] py-3 text-[#0f0f10] disabled:opacity-40"
         >
           {loading ? "جاري كتابة القصة..." : "اكتب لي قصة"}
         </button>
@@ -212,28 +212,28 @@ export default function Home() {
 
       {story && (
         <section className="flex flex-col gap-4">
-          <article className="whitespace-pre-line rounded-2xl bg-[#263e22] p-6 text-lg leading-loose shadow-sm">
+          <article className="whitespace-pre-line rounded-2xl bg-[#171719] p-6 text-lg leading-loose shadow-sm">
             {story}
           </article>
           <button
             type="button"
             onClick={readAloud}
             disabled={audioLoading}
-            className="self-center rounded-full bg-[#34502e] text-[#f3f5ee] px-5 py-2 text-sm disabled:opacity-40"
+            className="self-center rounded-full bg-[#29292d] text-[#fff1cf] px-5 py-2 text-sm disabled:opacity-40"
           >
             {audioLoading ? "جاري تجهيز الصوت..." : "🔊 اقرأها لي"}
           </button>
           {audioUrl && <audio controls autoPlay src={audioUrl} className="w-full" />}
         </section>
       )}
-      <section className="flex flex-col gap-4 rounded-2xl bg-[#263e22] p-6 shadow-sm">
+      <section className="flex flex-col gap-4 rounded-2xl bg-[#171719] p-6 shadow-sm">
         <label className="flex flex-col gap-2">
-          <span className="text-sm text-[#f3f5ee]">صورة تناسب قصتك: اكتب كلمة مثل "قطار" أو "مصباح"</span>
+          <span className="text-sm text-[#fff1cf]">صورة تناسب قصتك: اكتب كلمة مثل "قطار" أو "مصباح"</span>
           <input
             value={imageQuery}
             onChange={(e) => setImageQuery(e.target.value)}
             placeholder="مثلاً: lantern"
-            className="rounded-xl border border-[#34502e] bg-transparent p-3 text-[#f3f5ee] focus:border-[#c3f26e] focus:outline-none"
+            className="rounded-xl border border-[#3a3a40] bg-transparent p-3 text-[#fff1cf] focus:border-[#ffd229] focus:outline-none"
           />
         </label>
         <button
@@ -247,10 +247,10 @@ export default function Home() {
         {images.length > 0 && (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {images.map((img, i) => (
-              <a key={i} href={img.source} target="_blank" rel="noreferrer" className="flex flex-col gap-1 text-xs text-[#f3f5ee]">
+              <a key={i} href={img.source} target="_blank" rel="noreferrer" className="flex flex-col gap-1 text-xs text-[#fff1cf]">
                 <img src={img.thumbnail} alt={img.title} className="h-28 w-full rounded-lg object-cover" />
                 <span className="truncate">{img.title}</span>
-                <span className="text-[#6f8f6a]">{img.creator} · {img.license.toUpperCase()}</span>
+                <span className="text-[#ffc5ac]">{img.creator} · {img.license.toUpperCase()}</span>
               </a>
             ))}
           </div>
