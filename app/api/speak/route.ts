@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-// Default ElevenLabs premade voice; override with ELEVENLABS_VOICE_ID.
-const DEFAULT_VOICE_ID = "21m00Tcm4TlvDq8ikWAM";
+// Default ElevenLabs premade voice that works on the free plan; override with ELEVENLABS_VOICE_ID.
+const DEFAULT_VOICE_ID = "pNInz6obpgDQGcFmaJgB";
 
 function clean(value: string | undefined) {
   return value?.replace(/^﻿/, "").trim() || undefined;
