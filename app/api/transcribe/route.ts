@@ -26,6 +26,10 @@ export async function POST(request: Request) {
 
   const upstream = new FormData();
   upstream.append("file", file, "spark.webm");
+  const language = form?.get("language");
+  if (language === "ar" || language === "en") {
+    upstream.append("language", language);
+  }
   upstream.append("model", "whisper-large-v3");
   upstream.append("response_format", "json");
 

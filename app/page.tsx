@@ -92,6 +92,7 @@ export default function Home() {
     try {
       const form = new FormData();
       form.append("audio", blob, "spark.webm");
+      form.append("language", language === "arabic" ? "ar" : "en");
       const res = await fetch("/api/transcribe", { method: "POST", body: form });
       const data = await res.json();
       if (!res.ok) {
