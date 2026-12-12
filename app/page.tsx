@@ -12,6 +12,9 @@ export default function Home() {
   const [audioLoading, setAudioLoading] = useState(false);
   const [audioUrl, setAudioUrl] = useState("");
   const [recording, setRecording] = useState(false);
+  const [imageQuery, setImageQuery] = useState("");
+  const [images, setImages] = useState<{ title: string; thumbnail: string; creator: string; license: string; source: string }[]>([]);
+  const [imagesLoading, setImagesLoading] = useState(false);
   const [listening, setListening] = useState(false);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
@@ -40,6 +43,24 @@ export default function Home() {
     }
   }
 
+  async function searchImages() {
+    if (!imageQuery.trim()) return;
+    setImagesLoading(true);
+    setImages([]);
+    try {
+      const res = await fetch(`/api/images?q=${encodeURIComponent(imageQuery.trim())}`);
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error ?? "تعذر البحث عن الصور");
+      } else {
+        setImages(data.images);
+      }
+    } catch {
+      setError("تعذر الاتصال بالخادم");
+    } finally {
+      setImagesLoading(false);
+    }
+  }
   async function readAloud() {
     setAudioLoading(true);
     setError("");
@@ -112,7 +133,11 @@ export default function Home() {
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col gap-6 bg-[#1a3018] px-6 py-16 text-[#f3f5ee]">
-      <header className="text-center">
+        <div className="flex justify-center gap-3 text-3xl">
+          <span className="drift">🏮</span>
+          <span className="drift" style={{ animationDelay: "0.6s" }}>⭐</span>
+          <span className="drift" style={{ animationDelay: "1.2s" }}>🚄</span>
+        </div>      <header className="text-center">
         <h1 className="text-3xl font-semibold text-[#c3f26e]">آلة القصص</h1>
         <p className="mt-2 text-[#6f8f6a]">اكتب فكرة أو قلها بصوتك، وسأكتب لك قصة قصيرة</p>
       </header>
@@ -201,6 +226,35 @@ export default function Home() {
           {audioUrl && <audio controls autoPlay src={audioUrl} className="w-full" />}
         </section>
       )}
-    </main>
+      <section className="flex flex-col gap-4 rounded-2xl bg-[#263e22] p-6 shadow-sm">
+        <label className="flex flex-col gap-2">
+          <span className="text-sm text-[#f3f5ee]">صورة تناسب قصتك: اكتب كلمة مثل "قطار" أو "مصباح"</span>
+          <input
+            value={imageQuery}
+            onChange={(e) => setImageQuery(e.target.value)}
+            placeholder="مثلاً: lantern"
+            className="rounded-xl border border-[#34502e] bg-transparent p-3 text-[#f3f5ee] focus:border-[#c3f26e] focus:outline-none"
+          />
+        </label>
+        <button
+          type="button"
+          onClick={searchImages}
+          disabled={imagesLoading || !imageQuery.trim()}
+          className="rounded-xl bg-[#c3f26e] py-2 text-[#1a3018] disabled:opacity-40"
+        >
+          {imagesLoading ? "جاري البحث..." : "ابحث عن صور"}
+        </button>
+        {images.length > 0 && (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {images.map((img, i) => (
+              <a key={i} href={img.source} target="_blank" rel="noreferrer" className="flex flex-col gap-1 text-xs text-[#f3f5ee]">
+                <img src={img.thumbnail} alt={img.title} className="h-28 w-full rounded-lg object-cover" />
+                <span className="truncate">{img.title}</span>
+                <span className="text-[#6f8f6a]">{img.creator} · {img.license.toUpperCase()}</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>    </main>
   );
 }
