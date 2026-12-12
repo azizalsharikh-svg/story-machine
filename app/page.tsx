@@ -111,22 +111,22 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col gap-6 bg-[#FAF3E6] px-6 py-16 text-[#5A3A2A]">
+    <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col gap-6 bg-[#1a3018] px-6 py-16 text-[#f3f5ee]">
       <header className="text-center">
-        <h1 className="text-3xl font-semibold text-[#2A8FA6]">آلة القصص</h1>
-        <p className="mt-2 text-[#8A6B5A]">اكتب فكرة أو قلها بصوتك، وسأكتب لك قصة قصيرة</p>
+        <h1 className="text-3xl font-semibold text-[#c3f26e]">آلة القصص</h1>
+        <p className="mt-2 text-[#6f8f6a]">اكتب فكرة أو قلها بصوتك، وسأكتب لك قصة قصيرة</p>
       </header>
 
-      <section className="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm">
+      <section className="flex flex-col gap-4 rounded-2xl bg-[#263e22] p-6 shadow-sm">
         <label className="flex flex-col gap-2">
-          <span className="text-sm text-[#5A3A2A]">فكرتك: شخصية أو مكان أو مزاج أو جملة</span>
+          <span className="text-sm text-[#f3f5ee]">فكرتك: شخصية أو مكان أو مزاج أو جملة</span>
           <textarea
             value={spark}
             onChange={(e) => setSpark(e.target.value)}
             rows={3}
             maxLength={300}
             placeholder="مثلاً: سلحفاة تحب القمر"
-            className="rounded-xl border border-[#E8D9C4] p-3 focus:border-[#3FB8D0] focus:outline-none"
+            className="rounded-xl border border-[#34502e] p-3 focus:border-[#c3f26e] focus:outline-none"
           />
         </label>
 
@@ -135,40 +135,40 @@ export default function Home() {
             type="button"
             onClick={toggleRecording}
             disabled={listening}
-            className={`rounded-full px-4 py-2 ${recording ? "bg-red-600 text-white" : "bg-[#BFE6F0] text-[#5A3A2A]"} disabled:opacity-40`}
+            className={`rounded-full px-4 py-2 ${recording ? "bg-red-600 text-white" : "bg-[#34502e] text-[#f3f5ee]"} disabled:opacity-40`}
           >
             {recording ? "⏹ توقف وأرسل" : listening ? "جاري الاستماع..." : "🎙️ قلها بصوتك"}
           </button>
-          <span className="text-[#5A3A2A]">اللغة:</span>
+          <span className="text-[#f3f5ee]">اللغة:</span>
           <button
             type="button"
             onClick={() => setLanguage("arabic")}
-            className={`rounded-full px-4 py-1 ${language === "arabic" ? "bg-[#A8322D] text-white" : "bg-[#BFE6F0] text-[#5A3A2A]"}`}
+            className={`rounded-full px-4 py-1 ${language === "arabic" ? "bg-[#c3f26e] text-[#1a3018]" : "bg-[#34502e] text-[#f3f5ee]"}`}
           >
             العربية
           </button>
           <button
             type="button"
             onClick={() => setLanguage("english")}
-            className={`rounded-full px-4 py-1 ${language === "english" ? "bg-[#A8322D] text-white" : "bg-[#BFE6F0] text-[#5A3A2A]"}`}
+            className={`rounded-full px-4 py-1 ${language === "english" ? "bg-[#c3f26e] text-[#1a3018]" : "bg-[#34502e] text-[#f3f5ee]"}`}
           >
             English
           </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-sm">
-          <span className="text-[#5A3A2A]">الوضع:</span>
+          <span className="text-[#f3f5ee]">الوضع:</span>
           <button
             type="button"
             onClick={() => setTheme("general")}
-            className={`rounded-full px-4 py-1 ${theme === "general" ? "bg-[#A8322D] text-white" : "bg-[#BFE6F0] text-[#5A3A2A]"}`}
+            className={`rounded-full px-4 py-1 ${theme === "general" ? "bg-[#c3f26e] text-[#1a3018]" : "bg-[#34502e] text-[#f3f5ee]"}`}
           >
             قصة عامة
           </button>
           <button
             type="button"
             onClick={() => setTheme("japan")}
-            className={`rounded-full px-4 py-1 ${theme === "japan" ? "bg-[#A8322D] text-white" : "bg-[#BFE6F0] text-[#5A3A2A]"}`}
+            className={`rounded-full px-4 py-1 ${theme === "japan" ? "bg-[#c3f26e] text-[#1a3018]" : "bg-[#34502e] text-[#f3f5ee]"}`}
           >
             رحلة إلى كوكب اليابان
           </button>
@@ -177,7 +177,7 @@ export default function Home() {
           type="button"
           onClick={generate}
           disabled={loading || !spark.trim()}
-          className="rounded-xl bg-[#A8322D] py-3 text-white disabled:opacity-40"
+          className="rounded-xl bg-[#c3f26e] py-3 text-[#1a3018] disabled:opacity-40"
         >
           {loading ? "جاري كتابة القصة..." : "اكتب لي قصة"}
         </button>
@@ -187,14 +187,14 @@ export default function Home() {
 
       {story && (
         <section className="flex flex-col gap-4">
-          <article className="whitespace-pre-line rounded-2xl bg-white p-6 text-lg leading-loose shadow-sm">
+          <article className="whitespace-pre-line rounded-2xl bg-[#263e22] p-6 text-lg leading-loose shadow-sm">
             {story}
           </article>
           <button
             type="button"
             onClick={readAloud}
             disabled={audioLoading}
-            className="self-center rounded-full bg-[#BFE6F0] text-[#5A3A2A] px-5 py-2 text-sm disabled:opacity-40"
+            className="self-center rounded-full bg-[#34502e] text-[#f3f5ee] px-5 py-2 text-sm disabled:opacity-40"
           >
             {audioLoading ? "جاري تجهيز الصوت..." : "🔊 اقرأها لي"}
           </button>
