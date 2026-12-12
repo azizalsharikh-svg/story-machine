@@ -10,8 +10,11 @@ Rules:
 - Plain prose only: no titles, no lists, no markdown, no questions to the reader.`;
 
 export async function POST(request: Request) {
-  const apiKey = process.env.OPENROUTER_API_KEY;
-  const model = process.env.OPENROUTER_MODEL;
+  // Strip hidden BOM characters that can sneak in when env values are copied.
+  const clean = (value: string | undefined) =>
+    value?.replace(/^﻿/, "").trim() || undefined;
+  const apiKey = clean(process.env.OPENROUTER_API_KEY);
+  const model = clean(process.env.OPENROUTER_MODEL);
 
   if (!apiKey || !model) {
     return NextResponse.json(
